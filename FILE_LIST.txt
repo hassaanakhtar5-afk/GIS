@@ -1,0 +1,79 @@
+AI4MultiGIS — Pilot 1 SuDS Clustering Pipeline
+Complete File List
+===============================================
+
+📄 Documentation (READ THESE FIRST)
+------------------------------------
+QUICKSTART.md          - Start here! 5-minute setup for Colab
+README.md              - Full documentation
+TROUBLESHOOTING.md     - Error fixes
+FILE_LIST.txt          - This file
+
+🐍 Main Scripts
+---------------
+main.py                - Main runner (execute this)
+config.py              - Configuration (edit your data path here)
+check_setup.py         - Diagnostic tool (run before main.py)
+setup_colab.py         - Auto-setup for Google Colab
+requirements.txt       - Python dependencies
+
+📓 Colab Helper
+---------------
+COLAB_NOTEBOOK.py      - Copy-paste cells into Colab notebook
+
+📦 Pipeline Modules (pipeline/)
+-------------------------------
+pipeline/__init__.py
+pipeline/stage1_load.py       - Data loading & validation
+pipeline/stage2_features.py   - Feature extraction (Round A & B)
+pipeline/stage3_reduce.py     - PCA dimensionality reduction
+pipeline/stage4_cluster.py    - K-Means + DBSCAN clustering
+pipeline/stage5_evaluate.py   - Fusion quality evaluation
+pipeline/stage6_visualize.py  - All figures + GeoJSON export
+
+📂 Expected Folder Structure After Setup
+-----------------------------------------
+suds_v2_final/
+├── (all files above)
+└── results/              ← Created when you run main.py
+    ├── cluster_map.geojson
+    ├── cluster_map.png
+    ├── fusion_comparison.csv      ← YOUR RA TABLE
+    ├── cluster_profiles_A.csv
+    ├── cluster_profiles_B.csv
+    ├── suds_priority_map.png
+    ├── pca_scatter.png
+    ├── elbow_silhouette.png
+    ├── feature_importance.png
+    └── cluster_profiles.png
+
+📊 Your Data Location
+---------------------
+/content/drive/MyDrive/Pilote 1/SatImg/
+  ├── sentinel2_metadata/
+  │   └── S2_median_20250512_metadata.json
+  └── chel_202410-202505/
+      └── (your .tif files)
+
+🎯 Quick Run (Google Colab)
+---------------------------
+1. Upload this folder as .zip to Colab
+2. Open QUICKSTART.md
+3. Copy the 5 cells into a new notebook
+4. Run them in order
+5. Download results.zip
+
+🎯 Quick Run (Local)
+-------------------
+1. pip install -r requirements.txt
+2. Edit config.py → set DATA_ROOT path
+3. python main.py
+4. Check results/ folder
+
+📧 For RA Report
+----------------
+Main table: fusion_comparison.csv
+Key figures: cluster_map.png, suds_priority_map.png
+GeoJSON for QGIS: cluster_map.geojson
+
+Total files: 15 Python scripts + 4 docs
